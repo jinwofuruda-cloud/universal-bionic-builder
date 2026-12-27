@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang='id'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Masuk — LintasKerja</title>
+  <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+  <main class='auth-shell'>
+    <section class='brand-panel' aria-hidden='true'>
+      <div class='brand-panel__inner'>
+        <div class='brand-mark'>
+          <span class='brand-mark__icon'>
+            <svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+              <path d='M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z'></path>
+              <path d='M12 12l8-4.5'></path>
+              <path d='M12 12v9'></path>
+              <path d='M12 12L4 7.5'></path>
+            </svg>
+          </span>
+          <span class='brand-mark__name'>LintasKerja</span>
+        </div>
+
+        <div class='brand-copy'>
+          <p class='brand-eyebrow'>Ruang Kerja Terpadu</p>
+          <h1>Akses proyek dan tim Anda dalam satu pintu.</h1>
+          <p class='brand-desc'>Masuk dengan email terdaftar untuk melanjutkan pekerjaan, memantau tugas, dan berkolaborasi secara aman.</p>
+        </div>
+
+        <ul class='brand-highlights'>
+          <li>
+            <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+              <path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'></path>
+              <path d='M9 12l2 2 4-4'></path>
+            </svg>
+            <span>Validasi kredensial instan di sisi klien</span>
+          </li>
+          <li>
+            <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+              <rect x='3' y='11' width='18' height='11' rx='2' ry='2'></rect>
+              <path d='M7 11V7a5 5 0 0 1 10 0v4'></path>
+            </svg>
+            <span>Pengingat sesi lokal yang opsional</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class='form-panel'>
+      <div class='auth-card'>
+        <div class='mobile-brand'>
+          <span class='brand-mark__icon brand-mark__icon--dark'>
+            <svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+              <path d='M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z'></path>
+              <path d='M12 12l8-4.5'></path>
+              <path d='M12 12v9'></path>
+              <path d='M12 12L4 7.5'></path>
+            </svg>
+          </span>
+          <span class='brand-mark__name'>LintasKerja</span>
+        </div>
+
+        <div id='loginView'>
+          <header class='card-header'>
+            <h2>Masuk ke akun</h2>
+            <p>Masukkan email dan kata sandi Anda untuk melanjutkan.</p>
+          </header>
+
+          <div id='formBanner' class='banner hidden' role='alert' aria-live='polite'></div>
+
+          <form id='loginForm' novalidate>
+            <div class='field-group'>
+              <label for='emailInput'>Email</label>
+              <div class='input-wrap'>
+                <span class='input-icon' aria-hidden='true'>
+                  <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>
+                    <rect x='2' y='4' width='20' height='16' rx='2'></rect>
+                    <path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'></path>
+                  </svg>
+                </span>
+                <input
+                  type='email'
+                  id='emailInput'
+                  name='email'
+                  placeholder='nama@perusahaan.com'
+                  autocomplete='email'
+                  inputmode='email'
+                  aria-invalid='false'
+                  aria-describedby='emailError'
+                  required
+                >
+              </div>
+              <p id='emailError' class='field-error' role='alert'></p>
+            </div>
+
+            <div class='field-group'>
+              <div class='label-row'>
+                <label for='passwordInput'>Kata Sandi</label>
+                <button type='button' id='forgotBtn' class='text-link'>Lupa kata sandi?</button>
+              </div>
+              <div class='input-wrap'>
+                <span class='input-icon' aria-hidden='true'>
+                  <svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>
+                    <rect x='3' y='11' width='18' height='11' rx='2'></rect>
+                    <path d='M7 11V7a5 5 0 0 1 10 0v4'></path>
+                  </svg>
+                </span>
+                <input
+                  type='password'
+                  id='passwordInput'
+                  name='password'
+                  placeholder='Minimal 8 karakter'
+                  autocomplete='current-password'
+                  aria-invalid='false'
+                  aria-describedby='passwordError passwordHint'
+                  required
+                >
+                <button
+                  type='button'
+                  id='togglePassword'
+                  class='icon-btn'
+                  aria-label='Tampilkan kata sandi'
+                  aria-pressed='false'
+                >
+                  <svg id='eyeOpen' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>
+                    <path d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z'></path>
+                    <circle cx='12' cy='12' r='3'></circle>
+                  </svg>
+                  <svg id='eyeClosed' class='hidden' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>
+                    <path d='M9.88 9.88a3 3 0 1 0 4.24 4.24'></path>
+                    <path d='M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68'></path>
+                    <path d='M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61'></path>
+                    <line x1='2' y1='2' x2='22' y2='22'></line>
+                  </svg>
+                </button>
+              </div>
+              <p id='passwordError' class='field-error' role='alert'></p>
+
+              <div id='strengthBox' class='strength-box hidden' aria-live='polite'>
+                <div class='strength-track'>
+                  <div id='strengthBar' class='strength-bar'></div>
+                </div>
+                <p id='passwordHint' class='strength-label'>Kekuatan: -</p>
+              </div>
+            </div>
+
+            <div class='form-options'>
+              <label class='checkbox-wrap' for='rememberMe'>
+                <input type='checkbox' id='rememberMe' name='remember'>
+                <span class='checkbox-box' aria-hidden='true'></span>
+                <span>Ingat email saya</span>
+              </label>
+            </div>
+
+            <button type='submit' id='submitBtn' class='btn-primary'>
+              <span id='submitSpinner' class='spinner hidden' aria-hidden='true'></span>
+              <span id='submitLabel'>Masuk</span>
+            </button>
+          </form>
+
+          <p class='card-footer'>
+            Belum punya akun?
+            <button type='button' id='registerNoteBtn' class='text-link'>Hubungi admin</button>
+          </p>
+        </div>
+
+        <div id='successView' class='success-view hidden' role='status' aria-live='polite'>
+          <div class='success-icon' aria-hidden='true'>
+            <svg viewBox='0 0 24 24' width='28' height='28' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>
+              <path d='M22 11.08V12a10 10 0 1 1-5.93-9.14'></path>
+              <polyline points='22 4 12 14.01 9 11.01'></polyline>
+            </svg>
+          </div>
+          <h2>Berhasil masuk</h2>
+          <p>Selamat datang kembali, <strong id='signedEmail'></strong>. Validasi email dan kata sandi telah lolos.</p>
+          <div class='session-meta'>
+            <span>Status sesi</span>
+            <strong id='rememberStatus'>Sementara</strong>
+          </div>
+          <button type='button' id='logoutBtn' class='btn-secondary'>Kembali ke Halaman Login</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src='script.js' defer></script>
+</body>
+</html>

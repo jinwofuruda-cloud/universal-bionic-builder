@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Tanda tangan rilis opsional: letakkan keystore.properties di root proyek (storeFile/storePassword/keyAlias/keyPassword).
+// CI dapat mengisi lewat GitHub Secrets; jika tidak ada, gunakan tanda tangan debug agar assembleRelease tetap menghasilkan APK.
+def keystorePropsFile = rootProject.file("keystore.properties")
+def hasReleaseKeystore = keystorePropsFile.exists()
+Properties keystoreProps = new Properties()
+if (hasReleaseKeystore) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+android {
+    lint {
+        disable 'ExpiredTargetSdkVersion'
+    }
+    namespace 'com.hiweny.geminiagent'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.hiweny.geminiagent"
+        minSdk 24
+        targetSdk 28
+        versionCode 20
+        versionName "2.0.0"
+        vectorDrawables.useSupportLibrary = false
+    }
+
+    androidResources {
+        noCompress 'gz', 'tgz', 'zip'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKeystore) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Android native murni, tanpa dependensi runtime pihak ketiga (server HTTP diimplementasikan sendiri).
+dependencies {
+}

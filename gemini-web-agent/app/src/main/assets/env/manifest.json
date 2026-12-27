@@ -1,0 +1,10 @@
+{
+  "bootstrapSha256": "0a9fe95c16eed23eded0a794f3d3b751d7a732c6e103d8cf839bed5fb6e7be59",
+  "bootstrapSymlinkCount": 397,
+  "bootstrapTarSha256": "19f6e72483e53d49ec1723a96afad95a7a1aa54cc6689927084c5943662b5e1d",
+  "bundleId": "e7911be9ef5a3269c0a4425b8394609aa96f9372bcbc053e809ab58f73ded042",
+  "overlaySha256": "7f33b556eda06c79c9547a7a06ab4a5eb50162c549cb968e68e0190a8d9ea218",
+  "pkgSha256": "96237ed5401c6e0f58dfb36a83aa510a66e5879ee6f482a41f6d30eb5666515f",
+  "schema": 1,
+  "seedPackages": []
+}

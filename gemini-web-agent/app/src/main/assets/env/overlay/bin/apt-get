@@ -1,0 +1,6 @@
+#!/system/bin/sh
+set -eu
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+export PREFIX="${PREFIX:-$(cd "$SELF_DIR/.." && pwd)}"
+export TERMUX_PREFIX="$PREFIX"
+exec "$PREFIX/bin/pkg" "$@"

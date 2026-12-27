@@ -1,0 +1,26 @@
+#!/system/bin/sh
+set -eu
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+export PREFIX="${PREFIX:-$(cd "$SELF_DIR/.." && pwd)}"
+export TERMUX_PREFIX="$PREFIX"
+REAL_DPKG="$PREFIX/bin/dpkg.real"
+if [ ! -x "$REAL_DPKG" ]; then
+    echo "E: dpkg.real not found; use 'pkg' instead" >&2
+    exit 1
+fi
+# Load fixpath shim so hardcoded Termux sysconfdir/admindir get relocated.
+SHIM="$PREFIX/lib/libtermux-fixpath.so"
+if [ -f "$SHIM" ]; then
+    case ":${LD_PRELOAD:-}:" in
+        *":$SHIM:"*) ;;
+        *) export LD_PRELOAD="$SHIM${LD_PRELOAD:+:$LD_PRELOAD}" ;;
+    esac
+fi
+case "${1:-}" in
+    -x|--extract|-X|--vextract|-f|--field|-I|--info|-c|--contents|--fsys-tarfile|--compare-versions|--print-architecture)
+        exec "$REAL_DPKG" "$@"
+        ;;
+    *)
+        exec "$REAL_DPKG" --admindir="$PREFIX/var/lib/dpkg" --instdir="$PREFIX" "$@"
+        ;;
+esac

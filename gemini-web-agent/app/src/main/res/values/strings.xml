@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gemini Agent</string>
+    <string name="accessibility_service_label">Layanan keep-alive API</string>
+    <string name="accessibility_desc">Menjaga layanan jembatan API Gemini tetap berjalan di latar belakang: memulai ulang otomatis saat layanan dihentikan sistem atau macet, sehingga API HTTP lokal tetap tersedia. Tidak membaca, mengumpulkan, atau mengunggah isi layar maupun data pribadi.</string>
+</resources>
