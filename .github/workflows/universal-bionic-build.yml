@@ -1,0 +1,115 @@
+name: Universal Bionic Builder (All-in-One)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_package:
+        description: "Target Android applicationId (e.g. com.hiweny.geminiagent)"
+        required: true
+        default: "com.hiweny.geminiagent"
+      target_archs:
+        description: "Comma-separated architectures (aarch64 or aarch64,arm)"
+        required: true
+        default: "aarch64"
+      build_tier:
+        description: "Build tier (minimal or full)"
+        required: true
+        type: choice
+        options:
+          - minimal
+          - full
+        default: "full"
+      release_tag:
+        description: "GitHub Release tag for downloadable artifacts"
+        required: true
+        default: "repo-latest"
+
+permissions:
+  contents: write
+
+jobs:
+  build-universal-bionic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Maximize runner free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo docker system prune -af || true
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install host packaging tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dpkg-dev apt-utils patchelf jq tar gzip xz-utils
+
+      - name: Pull official Termux Docker builder image
+        run: |
+          docker pull ghcr.io/termux/package-builder
+
+      - name: Run Universal Bionic build pipeline
+        env:
+          TARGET_PACKAGE: ${{ inputs.target_package }}
+          TARGET_ARCHS: ${{ inputs.target_archs }}
+          BUILD_TIER: ${{ inputs.build_tier }}
+          REPO_URL: "https://github.com/${{ github.repository }}/releases/download/${{ inputs.release_tag }}"
+        run: |
+          chmod +x build-universal-bionic.sh scripts/universal-pkg || true
+          bash ./build-universal-bionic.sh \
+            --package "$TARGET_PACKAGE" \
+            --arch "$TARGET_ARCHS" \
+            --tier "$BUILD_TIER" \
+            --repo-url "$REPO_URL"
+
+      - name: Archive dist bundles for download
+        env:
+          TARGET_PACKAGE: ${{ inputs.target_package }}
+        run: |
+          mkdir -p release-assets
+          DIST_DIR="dist/${TARGET_PACKAGE}"
+          ls -la "$DIST_DIR" || true
+          if [ -d "${DIST_DIR}/assets" ]; then
+            cp -f "${DIST_DIR}/assets/"* release-assets/ || true
+          fi
+          if [ -d "${DIST_DIR}/jniLibs" ]; then
+            tar -czf "release-assets/jniLibs-${TARGET_PACKAGE}.tar.gz" -C "${DIST_DIR}" jniLibs
+          fi
+          if [ -d "${DIST_DIR}/local-repo" ]; then
+            tar -czf "release-assets/local-repo-${TARGET_PACKAGE}.tar.gz" -C "${DIST_DIR}" local-repo
+            cp -f "${DIST_DIR}/local-repo/bundle-"*.tar release-assets/ 2>/dev/null || true
+          fi
+          if [ -d "${DIST_DIR}/android-module" ]; then
+            tar -czf "release-assets/android-module-${TARGET_PACKAGE}.tar.gz" -C "${DIST_DIR}" android-module
+          fi
+          ls -lh release-assets/
+
+      - name: Upload GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-bionic-${{ inputs.target_package }}-${{ inputs.build_tier }}
+          path: release-assets/*
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish GitHub Release with downloadable bundles
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: "Universal Bionic (${{ inputs.target_package }} - ${{ inputs.build_tier }})"
+          body: |
+            Automated Universal Bionic build produced by GitHub Actions.
+            - **Package:** `${{ inputs.target_package }}`
+            - **Archs:** `${{ inputs.target_archs }}`
+            - **Tier:** `${{ inputs.build_tier }}`
+          files: release-assets/*
+          draft: false
+          prerelease: false
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

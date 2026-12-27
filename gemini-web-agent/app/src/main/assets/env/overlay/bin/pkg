@@ -1,0 +1,22 @@
+#!/system/bin/sh
+set -eu
+SELF_DIR="$(cd "$(dirname "$0")" && pwd)"
+export PREFIX="${PREFIX:-$(cd "$SELF_DIR/.." && pwd)}"
+export PKG_ROOT="$PREFIX"
+export TERMUX_PREFIX="$PREFIX"
+export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+PRELOAD=""
+if [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
+    PRELOAD="$PREFIX/lib/libtermux-exec.so"
+fi
+SHIM="$PREFIX/lib/libtermux-fixpath.so"
+if [ -f "$SHIM" ]; then
+    PRELOAD="${PRELOAD:+$PRELOAD:}$SHIM"
+fi
+if [ -n "$PRELOAD" ]; then
+    export LD_PRELOAD="$PRELOAD"
+fi
+export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+exec "$PREFIX/bin/bash" "$PREFIX/lib/pkg/pkg" "$@"
